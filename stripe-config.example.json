@@ -1,0 +1,6 @@
+{
+  "enabled": true,
+  "secretKey": "sk_live_JOUW_STRIPE_SECRET_KEY",
+  "publishableKey": "pk_live_JOUW_STRIPE_PUBLISHABLE_KEY",
+  "baseUrl": "http://localhost:8080"
+}

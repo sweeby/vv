@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Amsterdam Roleplay — de officiële FiveM RP webstore. Unlock ranks, coins & voertuigen, direct geleverd in-game." />
+  <meta name="theme-color" content="#0a0f1a" />
+  <title>Amsterdam Roleplay | FiveM RP Server</title>
+
+  <meta property="og:title" content="Amsterdam Roleplay | FiveM RP Server" />
+  <meta property="og:description" content="De officiële webstore. Unlock ranks, coins & voertuigen — direct geleverd in-game." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/logo.png" />
+  <link rel="icon" href="assets/logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Background -->
+  <div class="bg-photo" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--one" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--two" aria-hidden="true"></div>
+
+  <!-- ===================== PROMO BANNER ===================== -->
+  <div class="promo" id="promoBanner" hidden>
+    <span id="promoText"></span>
+  </div>
+
+  <!-- ===================== NAV ===================== -->
+  <header class="nav" id="top">
+    <div class="container nav__inner">
+      <a href="index.html" class="brand">
+        <img class="brand__logo" src="assets/logo.png" alt="Amsterdam Roleplay logo" />
+        <span class="brand__text">Amsterdam<span class="brand__accent">RP</span></span>
+      </a>
+
+      <nav class="nav__links" aria-label="Hoofdmenu">
+        <a href="#waarom">Waarom</a>
+        <a href="store.html">Pakketten</a>
+        <a href="#community">Community</a>
+        <a href="#start">Start</a>
+      </nav>
+
+      <div class="nav__actions">
+        <span class="status-pill" id="navStatus">
+          <span class="status-dot" id="navStatusDot"></span>
+          <span id="navStatusText">status laden…</span>
+        </span>
+        <a class="btn btn--ghost btn--sm nav__admin" href="admin.html">Admin</a>
+        <a class="cart-btn" href="store.html" aria-label="Winkelmandje">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="cart-btn__count" id="cartCount">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <span class="eyebrow">Officiële webstore</span>
+        <h1 class="hero__title">AMSTERDAM <span class="hero__title-accent">ROLEPLAY</span></h1>
+        <p class="hero__lead">
+          Support de server en unlock ranks, coins &amp; voertuigen — direct geleverd in-game.
+          Alles loopt veilig via deze website.
+        </p>
+
+        <div class="hero__cta">
+          <a href="store.html" class="btn btn--primary">Open de store</a>
+          <a href="#" class="btn btn--ghost" data-link="discord">Join de server</a>
+        </div>
+
+        <ul class="hero__badges">
+          <li>Direct in-game geleverd</li>
+          <li>Veilig afrekenen</li>
+          <li>128 slots · Platinum</li>
+        </ul>
+      </div>
+
+      <aside class="hero__card" aria-label="Live server status">
+        <div class="livecard">
+          <div class="livecard__head">
+            <span class="livecard__title">Live Status</span>
+            <span class="status-pill" id="cardStatus">
+              <span class="status-dot" id="cardStatusDot"></span>
+              <span id="cardStatusText">laden…</span>
+            </span>
+          </div>
+
+          <div class="livecard__players">
+            <div class="livecard__count">
+              <span id="playersOnline">—</span><span class="livecard__slash">/</span><span id="playersMax">128</span>
+            </div>
+            <span class="livecard__label">spelers online</span>
+          </div>
+
+          <div class="livecard__bar">
+            <div class="livecard__bar-fill" id="playersBar" style="width:0%"></div>
+          </div>
+
+          <dl class="livecard__meta">
+            <div><dt>Slots</dt><dd id="metaSlots">128</dd></div>
+            <div><dt>Tier</dt><dd>Platinum</dd></div>
+            <div><dt>Regio</dt><dd>EU · NL</dd></div>
+          </dl>
+
+          <a href="#" class="btn btn--block btn--ghost" data-link="connect">Verbind met server</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===================== WAAROM ===================== -->
+  <section class="section" id="waarom">
+    <div class="container">
+      <header class="section__head">
+        <span class="eyebrow">Waarom Amsterdam?</span>
+        <h2>Vier dingen die we anders doen.</h2>
+      </header>
+      <div class="features">
+        <article class="feature">
+          <h3>Instant activatie</h3>
+          <p>Beveiligde checkout. Coins en items direct actief in-game.</p>
+        </article>
+        <article class="feature">
+          <h3>Transparant</h3>
+          <p>Geen verborgen voorwaarden. Wat je ziet is precies wat je krijgt.</p>
+        </article>
+        <article class="feature">
+          <h3>Community first</h3>
+          <p>Donaties financieren servers, updates en events.</p>
+        </article>
+        <article class="feature">
+          <h3>Actieve community</h3>
+          <p>Een levende stad met events, jobs en gangs — elke dag online.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== COMMUNITY ===================== -->
+  <section class="section" id="community">
+    <div class="container">
+      <header class="section__head">
+        <span class="eyebrow">Server &amp; Community</span>
+        <h2>Word onderdeel van de stad.</h2>
+      </header>
+      <div class="community">
+        <div class="community__stats">
+          <div class="stat">
+            <span class="stat__num" id="discordTotal">—</span>
+            <span class="stat__label">Discord leden</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num" id="discordOnline">—</span>
+            <span class="stat__label">nu online</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num" id="statPlayers">—</span>
+            <span class="stat__label">in-game</span>
+          </div>
+          <a href="#" class="btn btn--primary btn--block" data-link="discord">Join onze Discord</a>
+        </div>
+        <div class="community__why">
+          <h3>Waarom AmsterdamRP</h3>
+          <ul class="checklist">
+            <li>Actief staffteam</li>
+            <li>Dagelijks updates</li>
+            <li>Nederlandse community</li>
+            <li>24/7 online</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CTA ===================== -->
+  <section class="section cta" id="start">
+    <div class="container">
+      <div class="cta__panel">
+        <span class="eyebrow">Klaar om te beginnen?</span>
+        <h2>De stad wacht op je</h2>
+        <p>Join Amsterdam Roleplay. Unieke jobs, gangs, live events en meer — gebouwd voor spelers.</p>
+        <div class="cta__actions">
+          <a href="#" class="btn btn--primary" data-link="connect">Start nu</a>
+          <a href="store.html" class="btn btn--ghost">Bekijk store</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="brand">
+        <img class="brand__logo" src="assets/logo.png" alt="Amsterdam Roleplay logo" />
+        <span class="brand__text">Amsterdam<span class="brand__accent">RP</span></span>
+      </div>
+      <p class="footer__disclaimer">
+        <span class="footer__disclaimer-icon" aria-hidden="true">i</span>
+        <span>Amsterdam Roleplay is een onafhankelijke FiveM-community en geen officieel product van Rockstar Games of Take-Two Interactive.</span>
+      </p>
+      <p class="footer__copy">© <span id="year"></span> Amsterdam Roleplay · <a href="admin.html" class="footer__admin">Admin</a></p>
+    </div>
+  </footer>
+
+  <script src="store-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

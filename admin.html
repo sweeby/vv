@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin · Amsterdam Roleplay</title>
+  <link rel="icon" href="assets/logo.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin">
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- ============ LOGIN ============ -->
+  <div class="login-screen" id="loginScreen">
+    <form class="login-card" id="loginForm">
+      <img class="login-logo" src="assets/logo.png" alt="logo" />
+      <h1>Admin login</h1>
+      <p class="login-sub">Log in om de webstore te beheren.</p>
+      <input type="password" id="loginPass" placeholder="Wachtwoord" autocomplete="current-password" />
+      <button type="submit" class="btn btn--primary btn--block">Inloggen</button>
+      <p class="login-error" id="loginError" hidden>Onjuist wachtwoord.</p>
+    </form>
+  </div>
+
+  <div class="admin-app" id="adminApp" hidden>
+  <header class="admin-top">
+    <div class="brand">
+      <img class="brand__logo" src="assets/logo.png" alt="logo" />
+      <span class="brand__text">Admin<span class="brand__accent">panel</span></span>
+    </div>
+    <div class="admin-top__actions">
+      <a class="btn btn--ghost btn--sm" href="index.html" target="_blank">Bekijk site</a>
+      <button class="btn btn--ghost btn--sm" id="exportBtn">Export JSON</button>
+      <button class="btn btn--ghost btn--sm" id="importBtn">Import JSON</button>
+      <button class="btn btn--ghost btn--sm" id="syncTebexBtn">Sync tebexwrapper</button>
+      <button class="btn btn--ghost btn--sm" id="fivemBtn">Download store.json (FiveM)</button>
+      <button class="btn btn--primary btn--sm" id="saveBtn">Opslaan</button>
+      <button class="btn btn--ghost btn--sm" id="logoutBtn">Uitloggen</button>
+      <input type="file" id="importFile" accept="application/json" hidden />
+    </div>
+  </header>
+
+  <div class="admin-tabs">
+    <button class="admin-tab is-active" data-panel="settings">Instellingen</button>
+    <button class="admin-tab" data-panel="packages">Pakketten</button>
+    <button class="admin-tab" data-panel="coupons">Kortingscodes</button>
+    <button class="admin-tab" data-panel="orders">Bestellingen</button>
+    <button class="admin-tab" data-panel="logs">Website logs</button>
+  </div>
+
+  <main class="admin-main">
+    <!-- ============ SETTINGS ============ -->
+    <section class="admin-panel is-active" id="panel-settings">
+      <h2>Algemene instellingen</h2>
+      <div class="form-grid">
+        <label>Servernaam <input type="text" id="set-serverName" /></label>
+        <label>Valuta-symbool <input type="text" id="set-currency" maxlength="3" /></label>
+
+        <label class="full">
+          <span class="lbl-row">
+            <span>Kortingsbanner tonen</span>
+            <input type="checkbox" id="set-bannerEnabled" />
+          </span>
+        </label>
+        <label class="full">Banner tekst (bovenaan de site)
+          <input type="text" id="set-bannerText" placeholder="−50% KORTING OP ALLES" />
+        </label>
+
+        <label>Korting (%) — geldt op alle pakketten met korting aan
+          <input type="number" id="set-discountPercent" min="0" max="100" />
+        </label>
+        <label>Coin → euro koers (website prijs = coins × koers)
+          <input type="number" id="set-coinEurRate" step="0.01" min="0" />
+        </label>
+        <label>Max. slots <input type="number" id="set-maxSlots" min="1" /></label>
+
+        <label>Server IP <input type="text" id="set-serverIp" /></label>
+        <label>Server poort <input type="number" id="set-serverPort" /></label>
+
+        <label class="full">Discord Server ID (Guild ID)
+          <input type="text" id="set-discordServerId" placeholder="1416816652644909109" />
+        </label>
+        <label class="full">Discord invite <input type="text" id="set-discordInvite" /></label>
+        <label class="lbl-inline full">
+          <span>Discord rollen automatisch geven bij “Markeer betaald”</span>
+          <input type="checkbox" id="set-discordAutoRoles" />
+        </label>
+        <div class="hint full discord-hint">
+          <strong>Discord bot instellen:</strong> maak het bestand <code>discord-config.json</code> aan
+          (kopieer van <code>discord-config.example.json</code>) en vul je <strong>bot token</strong> + guild ID in.
+          <strong>Niet</strong> alleen in het .example-bestand — de server leest <code>discord-config.json</code>.
+          De bot moet op je Discord staan met permissie <em>Manage Roles</em> en de rol moet onder de bot-rol staan.
+        </div>
+        <label class="full">FiveM connect link <input type="text" id="set-fivemConnect" /></label>
+
+        <label class="full">Betaallink (optioneel — alleen als Stripe uit staat). Leeg = handmatige betaalinstructies.
+          <input type="text" id="set-payLink" placeholder="https://..." />
+        </label>
+        <div class="hint full discord-hint">
+          <strong>Stripe betalingen:</strong> vul <code>stripe-config.json</code> in
+          (kopieer van <code>stripe-config.example.json</code>) met je <strong>secret key</strong> en
+          <strong>publishable key</strong>. Secret key nooit in admin of browser zetten.
+          Zet <code>baseUrl</code> op je live domein (bv. <code>https://store.amsterdamrp.nl</code>).
+        </div>
+        <label class="full">Admin-wachtwoord
+          <input type="text" id="set-adminPassword" placeholder="kies een sterk wachtwoord" />
+        </label>
+      </div>
+      <div class="danger-zone">
+        <button class="btn btn--ghost btn--sm" id="resetBtn">Reset naar standaard</button>
+      </div>
+    </section>
+
+    <!-- ============ PACKAGES ============ -->
+    <section class="admin-panel" id="panel-packages">
+      <div class="panel-head">
+        <h2>Pakketten</h2>
+        <div class="panel-head__actions">
+          <span class="hint" id="tebexSyncStatus"></span>
+          <button class="btn btn--primary btn--sm" id="syncTebexPanelBtn">Sync tebexwrapper</button>
+          <button class="btn btn--primary btn--sm" id="addPkgBtn">+ Nieuw pakket</button>
+        </div>
+      </div>
+      <p class="hint">Producten uit <code>tebexwrapper/config.lua</code>. Zet pakketten op <strong>Dit verkopen wij niet</strong> als ze niet meer te koop zijn.</p>
+      <div id="pkgList" class="pkg-list"></div>
+    </section>
+
+    <!-- ============ COUPONS ============ -->
+    <section class="admin-panel" id="panel-coupons">
+      <div class="panel-head">
+        <h2>Kortingscodes</h2>
+        <button class="btn btn--primary btn--sm" id="addCouponBtn">+ Nieuwe code</button>
+      </div>
+      <p class="hint">Klanten voeren codes in bij het winkelmandje. Korting komt bovenop de store-korting.</p>
+      <div id="couponList" class="pkg-list"></div>
+    </section>
+
+    <!-- ============ ORDERS ============ -->
+    <section class="admin-panel" id="panel-orders">
+      <div class="panel-head">
+        <h2>Bestellingen</h2>
+        <span class="hint">Opgeslagen op de server (data/orders.json) + in deze browser.</span>
+      </div>
+      <div id="orderList" class="order-list"></div>
+    </section>
+
+    <!-- ============ LOGS ============ -->
+    <section class="admin-panel" id="panel-logs">
+      <div class="panel-head">
+        <h2>Website logs</h2>
+        <div class="panel-head__actions">
+          <select id="logFilter" class="log-filter">
+            <option value="">Alle events</option>
+            <option value="order_new">Nieuwe bestelling</option>
+            <option value="order_paid">Betaald</option>
+            <option value="redeem_complete">/redeem voltooid</option>
+            <option value="catalog_sync">Catalog sync</option>
+            <option value="discord_roles">Discord rollen</option>
+            <option value="admin">Admin acties</option>
+            <option value="error">Fouten</option>
+          </select>
+          <button class="btn btn--ghost btn--sm" id="refreshLogsBtn">Vernieuwen</button>
+        </div>
+      </div>
+      <p class="hint">Alles wat op de website gebeurt: bestellingen, betalingen, /redeem, sync en Discord.</p>
+      <div id="logList" class="log-list"></div>
+    </section>
+  </main>
+
+  <!-- Coupon editor modal -->
+  <div class="modal-overlay" id="couponModalOverlay" hidden>
+    <div class="modal modal--wide">
+      <button class="icon-btn modal__close" id="couponModalClose">&times;</button>
+      <h2 class="modal__title" id="couponModalTitle">Kortingscode</h2>
+      <form id="couponForm" class="form-grid">
+        <input type="hidden" id="coupon-id" />
+        <label>Code <input type="text" id="coupon-code" required placeholder="WELKOM10" /></label>
+        <label>Type
+          <select id="coupon-type">
+            <option value="percent">Percentage (%)</option>
+            <option value="fixed">Vast bedrag (€)</option>
+          </select>
+        </label>
+        <label>Waarde <input type="number" id="coupon-value" step="0.01" min="0" required /></label>
+        <label>Min. bestelbedrag (€, 0 = geen) <input type="number" id="coupon-minOrder" step="0.01" min="0" value="0" /></label>
+        <label class="lbl-inline full">Actief <input type="checkbox" id="coupon-active" checked /></label>
+        <div class="full form-actions">
+          <button type="button" class="btn btn--ghost btn--sm" id="couponDeleteBtn">Verwijderen</button>
+          <button type="submit" class="btn btn--primary btn--sm">Opslaan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Package editor modal -->
+  <div class="modal-overlay" id="pkgModalOverlay" hidden>
+    <div class="modal modal--wide">
+      <button class="icon-btn modal__close" id="pkgModalClose">&times;</button>
+      <h2 class="modal__title" id="pkgModalTitle">Pakket bewerken</h2>
+      <form id="pkgForm" class="form-grid">
+        <input type="hidden" id="pkg-id" />
+        <label>Naam <input type="text" id="pkg-name" required /></label>
+        <label>Categorie
+          <select id="pkg-category"></select>
+        </label>
+        <label>Prijs (€) <input type="number" id="pkg-price" step="0.01" min="0" required /></label>
+        <label>Periode (optioneel, bv /maand) <input type="text" id="pkg-period" /></label>
+        <label>Badge (optioneel) <input type="text" id="pkg-badge" placeholder="Populair" /></label>
+        <label class="lbl-inline">Korting toepassen <input type="checkbox" id="pkg-discount" /></label>
+        <label class="lbl-inline full pkg-nosale">
+          <span><strong>Dit verkopen wij niet</strong> — verberg op de webstore (blijft wel in admin staan)</span>
+          <input type="checkbox" id="pkg-forSale-off" />
+        </label>
+        <label class="full">Features (één per regel)
+          <textarea id="pkg-features" rows="4" placeholder="1.000 coins&#10;Direct geleverd"></textarea>
+        </label>
+        <label class="full">In-game command — placeholders: <code>{id}</code> <code>{transaction}</code> <code>{price}</code>
+          <input type="text" id="pkg-command" placeholder="matrixwrapper:webDeliver {id} car cyphx 1" />
+        </label>
+        <label>Discord rol ID (voor automatische rol)
+          <input type="text" id="pkg-discordRoleId" placeholder="bv. 123456789012345678" />
+        </label>
+        <label>Discord rol naam (alleen ter info in admin)
+          <input type="text" id="pkg-discordRoleName" placeholder="bv. 20K Pakket / Gold VIP" />
+        </label>
+        <div class="full form-actions">
+          <button type="button" class="btn btn--ghost btn--sm" id="pkgDeleteBtn">Verwijderen</button>
+          <button type="submit" class="btn btn--primary btn--sm">Opslaan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+  </div><!-- /admin-app -->
+
+  <script src="store-data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

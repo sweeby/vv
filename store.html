@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Amsterdam Roleplay webstore — coins, ranks & voertuigen. Direct geleverd in-game." />
+  <meta name="theme-color" content="#0a0f1a" />
+  <title>Pakketten · Amsterdam Roleplay</title>
+  <link rel="icon" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-photo" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--one" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--two" aria-hidden="true"></div>
+
+  <div class="promo" id="promoBanner" hidden><span id="promoText"></span></div>
+
+  <header class="nav" id="top">
+    <div class="container nav__inner">
+      <a href="index.html" class="brand">
+        <img class="brand__logo" src="assets/logo.png" alt="Amsterdam Roleplay logo" />
+        <span class="brand__text">Amsterdam<span class="brand__accent">RP</span></span>
+      </a>
+      <nav class="nav__links" aria-label="Hoofdmenu">
+        <a href="index.html">Home</a>
+        <a href="store.html" class="nav__active">Pakketten</a>
+        <a href="index.html#community">Community</a>
+        <a href="index.html#start">Start</a>
+      </nav>
+      <div class="nav__actions">
+        <span class="status-pill" id="navStatus">
+          <span class="status-dot" id="navStatusDot"></span>
+          <span id="navStatusText">status laden…</span>
+        </span>
+        <a class="btn btn--ghost btn--sm nav__admin" href="admin.html">Admin</a>
+        <button class="cart-btn" id="cartBtn" aria-label="Winkelmandje">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="cart-btn__count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="section section--alt store-page" id="store">
+    <div class="container">
+      <header class="section__head">
+        <span class="eyebrow">Webstore</span>
+        <h2>Amsterdam Roleplay</h2>
+      </header>
+
+      <div class="store-intro">
+        <article class="store-intro__welcome">
+          <h3>Welkom bij Amsterdam Roleplay</h3>
+          <p class="store-intro__lead">Dé Nederlandse Roleplay Server waar kwaliteit, realisme en plezier samenkomen.</p>
+          <p>Bij Amsterdam Roleplay draait alles om unieke ervaringen, professionele roleplay en een sterke community. Of je nu kiest voor het leven als politieagent, crimineel, ondernemer of burger: jouw verhaal staat centraal.</p>
+          <p class="store-intro__label">Wij bieden:</p>
+          <ul class="store-intro__list">
+            <li>Een actieve en vriendelijke community</li>
+            <li>Realistische roleplay scenario’s</li>
+            <li>Regelmatige updates en evenementen</li>
+            <li>Professionele staff support</li>
+            <li>Unieke scripts en systemen</li>
+          </ul>
+          <p>Ons doel is om spelers een hoogwaardige roleplay ervaring te geven waar respect, creativiteit en plezier voorop staan. Samen bouwen we aan de meest sfeervolle Nederlandse stad binnen FiveM.</p>
+        </article>
+        <aside class="store-intro__policy">
+          <h3>Donaties &amp; Refunds</h3>
+          <p>Alle donaties en aankopen via onze webstore ondersteunen de ontwikkeling van Amsterdam Roleplay. Houd er rekening mee dat alle betalingen definitief zijn.</p>
+          <p class="store-intro__warn">Er worden geen refunds of terugbetalingen gegeven op donaties of aankopen.</p>
+          <p>Door een aankoop te doen, ga je akkoord met deze voorwaarden.</p>
+          <p class="store-intro__thanks">Bedankt dat jij onderdeel bent van Amsterdam Roleplay.<br /><strong>Jouw verhaal begint hier.</strong></p>
+        </aside>
+      </div>
+
+      <header class="store-packages-head">
+        <h3>Kies je pakketten</h3>
+        <p>Voeg meerdere items toe aan je winkelmandje en reken in één keer af. Alles wordt automatisch in-game geleverd.</p>
+      </header>
+
+      <div class="store-tabs" id="storeTabs" role="tablist"></div>
+      <div class="store-grid" id="storeGrid"></div>
+
+      <p class="store-note">Vul bij het afrekenen je FiveM ID, Discord ID en e-mail in. Na betaling gebruik je in-game: <strong>/redeem JOUW-CODE</strong></p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="brand">
+        <img class="brand__logo" src="assets/logo.png" alt="logo" />
+        <span class="brand__text">Amsterdam<span class="brand__accent">RP</span></span>
+      </div>
+      <p class="footer__disclaimer">
+        <span class="footer__disclaimer-icon" aria-hidden="true">i</span>
+        <span>Amsterdam Roleplay is een onafhankelijke FiveM-community en geen officieel product van Rockstar Games of Take-Two Interactive.</span>
+      </p>
+      <p class="footer__copy">© <span id="year"></span> Amsterdam Roleplay · <a href="admin.html" class="footer__admin">Admin</a></p>
+    </div>
+  </footer>
+
+  <div class="drawer-overlay" id="overlay" hidden></div>
+  <aside class="drawer" id="cartDrawer" aria-label="Winkelmandje" hidden>
+    <div class="drawer__head">
+      <h3>Winkelmandje</h3>
+      <button class="icon-btn" id="cartClose">&times;</button>
+    </div>
+    <div class="drawer__body" id="cartItems"></div>
+    <div class="drawer__foot">
+      <div class="cart-coupon">
+        <div class="cart-coupon__row">
+          <input type="text" id="couponInput" placeholder="Kortingscode" autocomplete="off" />
+          <button type="button" class="btn btn--ghost btn--sm" id="couponApply">Toepassen</button>
+        </div>
+        <p class="cart-coupon__msg" id="couponMsg" hidden></p>
+      </div>
+      <div class="drawer__totals" id="cartTotals"></div>
+      <button class="btn btn--primary btn--block" id="checkoutBtn">Afrekenen</button>
+    </div>
+  </aside>
+
+  <div class="modal-overlay" id="modalOverlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="icon-btn modal__close" id="modalClose">&times;</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="store-data.js"></script>
+  <script src="store.js"></script>
+</body>
+</html>

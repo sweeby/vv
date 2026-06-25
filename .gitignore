@@ -1,0 +1,9 @@
+discord-config.json
+webhook-config.json
+stripe-config.json
+website-config.json
+data/orders.json
+data/website-logs.json
+__pycache__/
+*.pyc
+*.pyo

@@ -1,0 +1,18 @@
+{
+  "serverName": "Amsterdam Roleplay",
+  "currency": "€",
+  "discountPercent": 50,
+  "packages": [
+    { "id": "coins-1000", "category": "coins", "name": "1.000 Coins", "price": 4.99, "discount": true, "command": "giveitem {id} coins 1000" },
+    { "id": "coins-2500", "category": "coins", "name": "2.500 Coins", "price": 9.99, "discount": true, "command": "giveitem {id} coins 2750" },
+    { "id": "coins-5000", "category": "coins", "name": "5.000 Coins", "price": 19.99, "discount": true, "command": "giveitem {id} coins 5750" },
+    { "id": "coins-12000", "category": "coins", "name": "12.000 Coins", "price": 39.99, "discount": true, "command": "giveitem {id} coins 14000" },
+    { "id": "rank-bronze", "category": "ranks", "name": "Bronze VIP", "price": 9.99, "discount": true, "command": "addrank {id} bronze" },
+    { "id": "rank-silver", "category": "ranks", "name": "Silver VIP", "price": 19.99, "discount": true, "command": "addrank {id} silver" },
+    { "id": "rank-gold", "category": "ranks", "name": "Gold VIP", "price": 34.99, "discount": true, "command": "addrank {id} gold" },
+    { "id": "rank-platinum", "category": "ranks", "name": "Platinum VIP", "price": 49.99, "discount": true, "command": "addrank {id} platinum" },
+    { "id": "car-motor", "category": "voertuigen", "name": "Motor Pakket", "price": 9.99, "discount": true, "command": "givecar {id} motor1" },
+    { "id": "car-sport", "category": "voertuigen", "name": "Sportwagen Pakket", "price": 14.99, "discount": true, "command": "givecar {id} sport1" },
+    { "id": "car-super", "category": "voertuigen", "name": "Supercar Pakket", "price": 24.99, "discount": true, "command": "givecar {id} super1" }
+  ]
+}
